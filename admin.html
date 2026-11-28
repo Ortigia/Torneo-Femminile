@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin · Torneo Tennis Singolo</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <noscript><div class="noscript-msg">Per usare l'area admin è necessario abilitare JavaScript.</div></noscript>
+
+  <div id="login" class="login-wrap">
+    <div class="login-card">
+      <h1>🔐 Area admin · Torneo Tennis</h1>
+      <p>Accedi con un token personale GitHub con permesso di scrittura (<em>Contents: Read and write</em>) sul repository del torneo. Il token resta solo in questa scheda del browser e viene dimenticato alla chiusura.</p>
+      <div id="loginError" class="login-error" hidden></div>
+      <input type="password" id="tokenInput" placeholder="github_pat_…" autocomplete="off">
+      <button class="btn-clay" id="loginBtn" onclick="adminLogin()">Accedi</button>
+    </div>
+  </div>
+
+  <div id="app" hidden></div>
+
+  <!-- Libreria per leggere i file Excel (facoltativa: serve solo per "Carica da Excel") -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script>window.APP_MODE = 'admin';</script>
+  <script src="assets/app.js"></script>
+  <script src="assets/admin.js"></script>
+</body>
+</html>
