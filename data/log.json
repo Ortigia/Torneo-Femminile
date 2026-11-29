@@ -6,5 +6,53 @@
     "rif": "Nuovo torneo: 20 giocatrici, 5 gironi, tabellone da 32 (12 bye)",
     "prima": "",
     "dopo": ""
+  },
+  {
+    "ts": "2026-11-29T06:28:09.967Z",
+    "utente": "Ortigia",
+    "tipo": "risultato",
+    "rif": "Girone A · T1 · GRASSO P. vs SIRCHIA L.",
+    "prima": "—",
+    "dopo": "2-4"
+  },
+  {
+    "ts": "2026-11-29T06:28:09.967Z",
+    "utente": "Ortigia",
+    "tipo": "risultato",
+    "rif": "Girone A · T1 · CASTROGIOVANNI R. vs CAPPUCCIO A.",
+    "prima": "—",
+    "dopo": "4-3"
+  },
+  {
+    "ts": "2026-11-29T06:28:09.967Z",
+    "utente": "Ortigia",
+    "tipo": "risultato",
+    "rif": "Girone A · T2 · GRASSO P. vs CAPPUCCIO A.",
+    "prima": "—",
+    "dopo": "2-4"
+  },
+  {
+    "ts": "2026-11-29T06:28:09.967Z",
+    "utente": "Ortigia",
+    "tipo": "risultato",
+    "rif": "Girone A · T2 · CASTROGIOVANNI R. vs SIRCHIA L.",
+    "prima": "—",
+    "dopo": "4-3"
+  },
+  {
+    "ts": "2026-11-29T06:28:09.967Z",
+    "utente": "Ortigia",
+    "tipo": "risultato",
+    "rif": "Girone A · T3 · GRASSO P. vs CASTROGIOVANNI R.",
+    "prima": "—",
+    "dopo": "1-4"
+  },
+  {
+    "ts": "2026-11-29T06:28:09.967Z",
+    "utente": "Ortigia",
+    "tipo": "risultato",
+    "rif": "Girone A · T3 · CAPPUCCIO A. vs SIRCHIA L.",
+    "prima": "—",
+    "dopo": "4-3"
   }
 ]
