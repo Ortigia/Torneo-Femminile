@@ -13,10 +13,24 @@
   <div id="login" class="login-wrap">
     <div class="login-card">
       <h1>🔐 Area admin · Torneo Tennis</h1>
-      <p>Accedi con un token personale GitHub con permesso di scrittura (<em>Contents: Read and write</em>) sul repository del torneo. Il token resta solo in questa scheda del browser e viene dimenticato alla chiusura.</p>
       <div id="loginError" class="login-error" hidden></div>
-      <input type="password" id="tokenInput" placeholder="github_pat_…" autocomplete="off">
-      <button class="btn-clay" id="loginBtn" onclick="adminLogin()">Accedi</button>
+      <p id="loginLoading" class="hint">Caricamento…</p>
+
+      <div id="panelPassword" hidden>
+        <p>Inserisci la password amministratore per modificare i dati del torneo.</p>
+        <input type="password" id="pwdInput" placeholder="Password" autocomplete="current-password">
+        <button class="btn-clay" id="loginBtn" onclick="adminLogin()">Accedi</button>
+        <p class="login-link"><a href="#" onclick="showPanel('setup'); return false;">Aggiorna token o cambia password</a></p>
+      </div>
+
+      <div id="panelSetup" hidden>
+        <p>Configurazione dell'accesso. Incolla il <strong>token GitHub</strong> (<em>Contents: Read and write</em> su questo repository) e scegli la password admin: da quel momento per entrare basterà la password, su qualsiasi dispositivo.</p>
+        <input type="password" id="tokenInput" placeholder="Token GitHub (github_pat_…)" autocomplete="off">
+        <input type="password" id="newPwd" placeholder="Password admin (min. 6 caratteri)" autocomplete="new-password">
+        <input type="password" id="newPwd2" placeholder="Ripeti la password" autocomplete="new-password">
+        <button class="btn-clay" id="setupBtn" onclick="adminSetup()">Salva e accedi</button>
+        <p class="login-link" id="backLink" hidden><a href="#" onclick="showPanel('password'); return false;">Torna al login con password</a></p>
+      </div>
     </div>
   </div>
 

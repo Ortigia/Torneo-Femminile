@@ -85,22 +85,86 @@ async function createCommit(headOid, files, headline) {
 }
 
 /* ---------------------------------------------------------------------
-   Login
+   Accesso: password admin che sblocca il token GitHub
+   - Il token GitHub è cifrato con la password (AES-GCM + PBKDF2) e salvato in data/admin.json
+   - Prima configurazione: serve il token GitHub una sola volta, poi basta la password
+   - La scrittura sul repository resta comunque autorizzata da GitHub tramite il token
    --------------------------------------------------------------------- */
+const ACCESS_PATH = 'data/admin.json';
+const PBKDF2_ITER = 300000;
+let accessBlob = null;
+
+function bytesToB64(bytes) {
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(bin);
+}
+
+function b64ToBytes(str) {
+  const bin = atob(str);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+async function deriveKey(password, salt, iter) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt, iterations: iter, hash: 'SHA-256' },
+    base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+
+async function encryptToken(tok, password) {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await deriveKey(password, salt, PBKDF2_ITER);
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(tok)));
+  return { v: 1, iter: PBKDF2_ITER, salt: bytesToB64(salt), iv: bytesToB64(iv), ct: bytesToB64(ct) };
+}
+
+async function decryptToken(blob, password) {
+  const key = await deriveKey(password, b64ToBytes(blob.salt), blob.iter);
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(blob.iv) }, key, b64ToBytes(blob.ct));
+  return new TextDecoder().decode(pt);
+}
+
+async function fetchAccessBlob() {
+  try {
+    const r = await fetch(ACCESS_PATH + '?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return null;
+    const j = await r.json();
+    return j && j.ct && j.salt && j.iv ? j : null;
+  } catch (e) {
+    return null;
+  }
+}
+
 function showLoginError(msg) {
   const el = document.getElementById('loginError');
   el.textContent = msg;
   el.hidden = !msg;
 }
 
-async function adminLogin() {
-  const input = document.getElementById('tokenInput');
-  const btn = document.getElementById('loginBtn');
-  token = input.value.trim();
-  if (!token) { showLoginError('Inserisci il token GitHub.'); return; }
+function showPanel(which) {
+  document.getElementById('loginLoading').hidden = true;
+  document.getElementById('panelPassword').hidden = which !== 'password';
+  document.getElementById('panelSetup').hidden = which !== 'setup';
+  document.getElementById('backLink').hidden = !accessBlob;
   showLoginError('');
-  btn.disabled = true;
-  btn.textContent = 'Verifica in corso…';
+  const f = document.getElementById(which === 'password' ? 'pwdInput' : 'tokenInput');
+  if (f) f.focus();
+}
+
+async function initLogin() {
+  accessBlob = await fetchAccessBlob();
+  showPanel(accessBlob ? 'password' : 'setup');
+}
+
+// Verifica il token su GitHub e apre l'area admin
+async function enterWithToken(tok) {
+  token = tok;
   try {
     const user = await ghJson('/user');
     const repo = await ghJson(`/repos/${CONFIG.owner}/${CONFIG.repo}`);
@@ -108,18 +172,75 @@ async function adminLogin() {
       throw new Error('Il token non ha permesso di scrittura su ' + CONFIG.owner + '/' + CONFIG.repo + '.');
     }
     adminUser = user.login;
-    try { sessionStorage.setItem(TOKEN_KEY, token); } catch (e) { /* ignora */ }
+    try { sessionStorage.setItem(TOKEN_KEY, tok); } catch (e) { /* ignora */ }
     await adminLoad();
     document.getElementById('login').hidden = true;
     document.getElementById('app').hidden = false;
-    input.value = '';
   } catch (e) {
     token = null;
     try { sessionStorage.removeItem(TOKEN_KEY); } catch (e2) { /* ignora */ }
+    throw e;
+  }
+}
+
+async function adminLogin() {
+  const pwd = document.getElementById('pwdInput').value;
+  const btn = document.getElementById('loginBtn');
+  if (!pwd) { showLoginError('Inserisci la password.'); return; }
+  showLoginError('');
+  btn.disabled = true;
+  btn.textContent = 'Verifica in corso…';
+  try {
+    if (!accessBlob) accessBlob = await fetchAccessBlob();
+    if (!accessBlob) throw new Error('Accesso non ancora configurato: usa "Aggiorna token o cambia password".');
+    let tok;
+    try { tok = await decryptToken(accessBlob, pwd); } catch (e) { throw new Error('Password errata.'); }
+    try {
+      await enterWithToken(tok);
+      document.getElementById('pwdInput').value = '';
+    } catch (e) {
+      if (/scaduto|non valido/i.test(e.message)) {
+        throw new Error('Il token GitHub salvato è scaduto o non valido. Usa "Aggiorna token o cambia password" per inserirne uno nuovo.');
+      }
+      throw e;
+    }
+  } catch (e) {
     showLoginError(e.message);
   } finally {
     btn.disabled = false;
     btn.textContent = 'Accedi';
+  }
+}
+
+// Prima configurazione / cambio password / nuovo token
+async function adminSetup() {
+  const tok = document.getElementById('tokenInput').value.trim();
+  const p1 = document.getElementById('newPwd').value;
+  const p2 = document.getElementById('newPwd2').value;
+  const btn = document.getElementById('setupBtn');
+  if (!tok) { showLoginError('Inserisci il token GitHub.'); return; }
+  if (p1.length < 6) { showLoginError('La password deve avere almeno 6 caratteri.'); return; }
+  if (p1 !== p2) { showLoginError('Le due password non coincidono.'); return; }
+  showLoginError('');
+  btn.disabled = true;
+  btn.textContent = 'Configurazione in corso…';
+  try {
+    if (!window.crypto || !crypto.subtle) throw new Error('Il browser non supporta la cifratura: apri la pagina da https.');
+    token = tok;
+    const user = await ghJson('/user');
+    const blob = await encryptToken(tok, p1);
+    const head = await getHeadOid();
+    await createCommit(head, [{ path: ACCESS_PATH, text: JSON.stringify(blob, null, 2) + '\n' }],
+      'Configurazione accesso admin - ' + user.login);
+    accessBlob = blob;
+    await enterWithToken(tok);
+    ['tokenInput', 'newPwd', 'newPwd2'].forEach(id => { document.getElementById(id).value = ''; });
+  } catch (e) {
+    token = null;
+    showLoginError(e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Salva e accedi';
   }
 }
 
@@ -489,16 +610,17 @@ function createTournament() {
 }
 
 /* ---------------------------------------------------------------------
-   Avvio: riutilizza il token della sessione, se presente
+   Avvio: riutilizza la sessione, altrimenti mostra il login
    --------------------------------------------------------------------- */
 (function initAdmin() {
   let t = null;
   try { t = sessionStorage.getItem(TOKEN_KEY); } catch (e) { /* ignora */ }
-  document.getElementById('tokenInput').addEventListener('keydown', e => {
-    if (e.key === 'Enter') adminLogin();
-  });
+  const onEnter = (id, fn) => document.getElementById(id).addEventListener('keydown', e => { if (e.key === 'Enter') fn(); });
+  onEnter('pwdInput', adminLogin);
+  onEnter('newPwd2', adminSetup);
   if (t) {
-    document.getElementById('tokenInput').value = t;
-    adminLogin();
+    enterWithToken(t).catch(() => initLogin());
+  } else {
+    initLogin();
   }
 })();

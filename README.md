@@ -18,19 +18,25 @@ Sito statico (GitHub Pages) con database JSON nel repository. Numero di giocator
 | `assets/style.css` | Stile |
 | `data/torneo.json` | **Database**: stato del torneo |
 | `data/log.json` | **Storico modifiche** (data, utente, tipo, riferimento, prima, dopo) |
+| `data/admin.json` | Token GitHub cifrato con la password admin (creato dalla prima configurazione) |
 
 ## Pubblicazione
 1. Carica tutti i file nel repository `Ortigia/index` (branch `main`), mantenendo le cartelle `assets/` e `data/`. Elimina l'eventuale `app.js` in radice.
 2. *Settings → Pages*: Source = *Deploy from a branch*, Branch = `main`, cartella `/ (root)`.
 3. Sito pubblico: `https://ortigia.github.io/index/` · Admin: `https://ortigia.github.io/index/admin.html`
 
-## Token admin (una tantum)
-1. GitHub → *Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token*.
-2. *Repository access*: **Only select repositories** → `Ortigia/index`.
-3. *Repository permissions*: **Contents = Read and write**.
-4. Scadenza consigliata 90 giorni. Copia il token (`github_pat_…`) e incollalo in `admin.html`.
+## Accesso admin con password
+La pagina `admin.html` si apre con una **password admin**.
 
-Il token resta solo nella sessione del browser e non è mai scritto nel codice.
+**Prima configurazione (una sola volta):**
+1. Crea un token GitHub: *Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token*. *Repository access*: solo `Ortigia/index`; *Repository permissions*: **Contents = Read and write**; scadenza consigliata 90 giorni.
+2. Apri `admin.html`: compare "Configurazione dell'accesso". Incolla il token, scegli la password e premi **Salva e accedi**.
+3. Il token viene cifrato con la password e salvato in `data/admin.json`. Da ora, su qualsiasi dispositivo, basta la password (dopo 1–2 minuti dalla prima configurazione, il tempo di pubblicazione di Pages).
+
+**Aggiornare token o cambiare password:** dal login, link *Aggiorna token o cambia password* (serve un token GitHub valido).
+Quando il token scade, il login lo segnala e ripeti il passaggio con un nuovo token.
+
+**Limite di sicurezza:** il file `data/admin.json` è pubblico e contiene il token cifrato. La protezione dipende quindi dalla forza della password: una password breve o facile da indovinare (un nome comune) può essere scoperta con tentativi automatici offline, e chi la scopre può modificare il repository. Usa una password lunga e il token limitato al solo repository.
 
 ## Nuovo torneo (scheda "5. Nuovo torneo")
 1. Incolla i nomi (uno per riga) oppure premi **Carica da Excel / CSV**. Il file può avere una colonna di nomi oppure le colonne `Cognome` e `Nome`; altre colonne sono ignorate.
@@ -47,7 +53,7 @@ Il token resta solo nella sessione del browser e non è mai scritto nel codice.
 - Scheda **Storico modifiche**: tutte le modifiche, filtrabili.
 
 ## Sicurezza
-- La scrittura è protetta da GitHub: senza token valido nessuno può modificare i dati.
+- La scrittura sul repository è comunque autorizzata da GitHub tramite il token; la password admin protegge l'accesso al token (vedi limite sopra).
 - Il repository è pubblico: `torneo.json` e `log.json` sono leggibili da chiunque.
 - Non attivare su `main` regole di *branch protection* che richiedono pull request.
 - Se l'account non permette token fine-grained, usa un token classico con scope `public_repo`.

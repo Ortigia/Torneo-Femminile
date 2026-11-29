@@ -310,3 +310,7 @@ select {
 .hint { font-size: 0.86rem; color: var(--muted); line-height: 1.45; margin: 0 0 4px; }
 .setup-preview { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: var(--court-green-soft); color: #14532d; font-size: 0.9rem; line-height: 1.5; }
 .setup-preview.err { background: #fef2f2; color: #991b1b; }
+
+.login-card input[type="password"] { display: block; margin-bottom: 10px; }
+.login-link { text-align: center; margin: 14px 0 0 !important; font-size: 0.84rem; }
+.login-link a { color: var(--clay-dark); font-weight: 700; }
