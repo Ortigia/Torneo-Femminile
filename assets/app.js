@@ -244,13 +244,14 @@ function cfgText(cfg) {
 function renderShell() {
   const actions = IS_ADMIN
     ? `<button class="btn-ball" id="btnSave" onclick="adminSave()" disabled>💾 Salva</button>
+       <button class="btn-ball" onclick="adminPublish()">📤 Scarica per pubblicare</button>
        <button class="btn-light" onclick="adminReload()">↩️ Annulla modifiche</button>
        <button class="btn-light" onclick="reshufflePlayers()">🔀 Rimescola</button>
        <button class="btn-light" onclick="document.getElementById('importFile').click()">📂 Importa</button>
        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
        <button class="btn-light" onclick="exportJSON()">⬇️ Esporta</button>
        <button class="btn-danger" onclick="resetResults()">🧽 Azzera risultati</button>
-       <button class="btn-light" onclick="adminLogout()">🚪 Esci</button>`
+       <button class="btn-light" onclick="adminUsePublished()">🌐 Dal sito pubblicato</button>`
     : `<button class="btn-light" onclick="exportJSON()">💾 Esporta JSON</button>
        <button class="btn-light" onclick="window.print()">🖨️ Stampa</button>`;
 
@@ -300,7 +301,7 @@ function renderShell() {
        <div id="sec-setup" class="section">
          <div class="card setup-card">
            <h2><span class="card-title-left"><span>🆕 Nuovo torneo</span></span></h2>
-           <p class="hint">Sostituisce gironi, risultati e tabellone attuali. Le modifiche diventano pubbliche solo dopo aver premuto <strong>Salva</strong>.</p>
+           <p class="hint">Sostituisce gironi, risultati e tabellone attuali. Le modifiche diventano pubbliche solo dopo <strong>Salva</strong> e <strong>Scarica per pubblicare</strong> (poi carichi i file su GitHub).</p>
            <label class="lbl" for="setupNames">Elenco giocatori (uno per riga)</label>
            <textarea id="setupNames" rows="12" placeholder="ROSSI M.&#10;BIANCHI L.&#10;…" oninput="updateSetupPreview()"></textarea>
            <div class="setup-row">
