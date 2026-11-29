@@ -1,5 +1,5 @@
 /* =====================================================================
-   Torneo Tennis Singolo - logica condivisa (v2: numero di giocatori variabile)
+   TORNEO DI TENNIS FEMMINILE - logica condivisa (numero di giocatrici variabile)
    - index.html  (window.APP_MODE = 'public') : sola lettura
    - admin.html  (window.APP_MODE = 'admin')  : modifica + salvataggio su GitHub
    I dati sono in data/torneo.json (database JSON nel repository).
@@ -11,7 +11,7 @@
 
 const CONFIG = {
   owner: 'Ortigia',
-  repo: 'index',
+  repo: 'torneo-femminile',
   branch: 'main',
   dataPath: 'data/torneo.json',
   logPath: 'data/log.json',
@@ -33,14 +33,7 @@ const ROUND_SHORT = {
 
 const DEFAULT_CONFIG = { campi: 3, slotMin: 25, start: '09:00', giorni: 1 };
 
-const DEFAULT_NAMES = [
-  "BOVI C.", "CORTESE S.", "CULLEMI S.", "MANFRE M.", "CORSO A.",
-  "LIZZIO G.", "MONCADA V.", "ACCARDO A.", "ARMENIA G.", "ATANASIO F.",
-  "CRUCITTI A.", "DI GREGORIO G.", "DI PAOLA D.", "FARACI R.", "RIDOLFO F.",
-  "TROIA S.", "TROIA L.", "LANZA M.", "CONFALONE F.", "GIANNI G.",
-  "MANIA G.", "MUSCO O.", "PILADE R.", "BELLUOMO L.", "SPATOLA A.",
-  "GIANSIRACUSA D."
-];
+const DEFAULT_NAMES = Array.from({ length: 16 }, (_, i) => 'Giocatrice ' + (i + 1));
 
 /* ---------------------------------------------------------------------
    Utilità
@@ -244,14 +237,13 @@ function cfgText(cfg) {
 function renderShell() {
   const actions = IS_ADMIN
     ? `<button class="btn-ball" id="btnSave" onclick="adminSave()" disabled>💾 Salva</button>
-       <button class="btn-ball" onclick="adminPublish()">📤 Scarica per pubblicare</button>
        <button class="btn-light" onclick="adminReload()">↩️ Annulla modifiche</button>
        <button class="btn-light" onclick="reshufflePlayers()">🔀 Rimescola</button>
        <button class="btn-light" onclick="document.getElementById('importFile').click()">📂 Importa</button>
        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
        <button class="btn-light" onclick="exportJSON()">⬇️ Esporta</button>
        <button class="btn-danger" onclick="resetResults()">🧽 Azzera risultati</button>
-       <button class="btn-light" onclick="adminUsePublished()">🌐 Dal sito pubblicato</button>`
+       <button class="btn-light" onclick="adminLogout()">🚪 Esci</button>`
     : `<button class="btn-light" onclick="exportJSON()">💾 Esporta JSON</button>
        <button class="btn-light" onclick="window.print()">🖨️ Stampa</button>`;
 
@@ -286,11 +278,11 @@ function renderShell() {
   const logSection = IS_ADMIN
     ? `<div id="sec-log" class="section">
          <div class="filters">
-           <input type="text" id="logFilter" placeholder="Filtra (giocatore, girone, utente…)" oninput="drawLog()" style="max-width:320px">
+           <input type="text" id="logFilter" placeholder="Filtra (giocatrice, girone, utente…)" oninput="drawLog()" style="max-width:320px">
            <select id="logTipo" onchange="drawLog()">
              <option value="ALL">Tutti i tipi</option>
              <option value="risultato">Risultati</option>
-             <option value="nome">Nomi giocatori</option>
+             <option value="nome">Nomi giocatrici</option>
              <option value="formato">Calendario</option>
              <option value="azione">Azioni (nuovo torneo, rimescola…)</option>
            </select>
@@ -301,15 +293,15 @@ function renderShell() {
        <div id="sec-setup" class="section">
          <div class="card setup-card">
            <h2><span class="card-title-left"><span>🆕 Nuovo torneo</span></span></h2>
-           <p class="hint">Sostituisce gironi, risultati e tabellone attuali. Le modifiche diventano pubbliche solo dopo <strong>Salva</strong> e <strong>Scarica per pubblicare</strong> (poi carichi i file su GitHub).</p>
-           <label class="lbl" for="setupNames">Elenco giocatori (uno per riga)</label>
+           <p class="hint">Sostituisce gironi, risultati e tabellone attuali. Le modifiche diventano pubbliche solo dopo aver premuto <strong>Salva</strong>.</p>
+           <label class="lbl" for="setupNames">Elenco giocatrici (un nome per riga)</label>
            <textarea id="setupNames" rows="12" placeholder="ROSSI M.&#10;BIANCHI L.&#10;…" oninput="updateSetupPreview()"></textarea>
            <div class="setup-row">
              <button class="btn-clay" onclick="document.getElementById('setupExcel').click()">📊 Carica da Excel / CSV</button>
              <input type="file" id="setupExcel" accept=".xlsx,.xls,.csv" style="display:none" onchange="loadExcelNames(event)">
            </div>
            <label class="setup-chk"><input type="checkbox" id="setupSeeded" onchange="updateSetupPreview()">
-             <span>Usa l'ordine dell'elenco come ranking iniziale: i giocatori sono distribuiti nei gironi dalle teste di serie in giù. Se non selezionato, sorteggio casuale.</span></label>
+             <span>Usa l'ordine dell'elenco come ranking iniziale: le giocatrici sono distribuite nei gironi dalle teste di serie in giù. Se non selezionato, sorteggio casuale.</span></label>
            <label class="lbl">Calendario partite dei gironi</label>
            <div class="setup-grid cfg-row">
              <label>Campi <input type="number" id="setupCampi" min="1" max="12" value="3" oninput="updateSetupPreview()"></label>
@@ -364,13 +356,13 @@ function renderShell() {
             <path d="M27 34 L32 42 L37 34" stroke="#ffffff" stroke-width="2.5" fill="none"/>
             <rect x="30" y="42" width="4" height="16" rx="2" fill="#ffffff"/>
           </g>
-          <circle cx="32" cy="49" r="7.5" fill="#bef264" stroke="#365314" stroke-width="1.5"/>
+          <circle cx="32" cy="49" r="7.5" fill="#fbcfe8" stroke="#9d174d" stroke-width="1.5"/>
           <path d="M26.5 44.5 C30 47.5, 30 50.5, 26.5 53.5" stroke="#ffffff" stroke-width="1.4" fill="none"/>
           <path d="M37.5 44.5 C34 47.5, 34 50.5, 37.5 53.5" stroke="#ffffff" stroke-width="1.4" fill="none"/>
         </svg>
       </div>
       <div>
-        <h1 id="headerTitle">Torneo Tennis Singolo</h1>
+        <h1 id="headerTitle">TORNEO DI TENNIS FEMMINILE</h1>
         <div class="header-subtitle" id="headerSubtitle"></div>
       </div>
     </div>
@@ -390,7 +382,7 @@ ${statusBar}
   <div id="sec-groups" class="section active">
     <div class="hero-strip">
       <svg width="110" height="66" viewBox="0 0 110 66" fill="none" style="flex-shrink:0;">
-        <rect x="4" y="4" width="102" height="58" rx="6" fill="#c85228" stroke="#9e3a16" stroke-width="2"/>
+        <rect x="4" y="4" width="102" height="58" rx="6" fill="#db2777" stroke="#9d174d" stroke-width="2"/>
         <rect x="14" y="10" width="82" height="46" fill="none" stroke="#ffffff" stroke-width="1.6"/>
         <line x1="14" y1="16" x2="96" y2="16" stroke="#ffffff" stroke-width="1.1"/>
         <line x1="14" y1="50" x2="96" y2="50" stroke="#ffffff" stroke-width="1.1"/>
@@ -398,7 +390,7 @@ ${statusBar}
         <line x1="33" y1="16" x2="33" y2="50" stroke="#ffffff" stroke-width="1.1"/>
         <line x1="77" y1="16" x2="77" y2="50" stroke="#ffffff" stroke-width="1.1"/>
         <line x1="33" y1="33" x2="77" y2="33" stroke="#ffffff" stroke-width="1.1"/>
-        <circle cx="72" cy="24" r="4" fill="#bef264" stroke="#365314" stroke-width="1"/>
+        <circle cx="72" cy="24" r="4" fill="#fbcfe8" stroke="#9d174d" stroke-width="1"/>
       </svg>
       <div class="hero-strip-text" id="groupsHeroText"></div>
     </div>
@@ -423,7 +415,7 @@ ${statusBar}
         <path d="M44 16 H51 C53 16 54 18 54 20 C54 25 50 28 44 28" stroke="#b45309" stroke-width="2.5" fill="none"/>
         <rect x="29" y="38" width="6" height="10" fill="#d97706"/>
         <rect x="21" y="48" width="22" height="6" rx="2" fill="#78350f"/>
-        <circle cx="50" cy="48" r="6.5" fill="#bef264" stroke="#3f6212" stroke-width="1.5"/>
+        <circle cx="50" cy="48" r="6.5" fill="#fbcfe8" stroke="#9d174d" stroke-width="1.5"/>
         <path d="M45.5 44.5 C48.5 47, 48.5 49, 45.5 51.5" stroke="#ffffff" stroke-width="1.3" fill="none"/>
       </svg>
       <div class="hero-strip-text" id="bracketHeroText"></div>
@@ -491,26 +483,26 @@ function renderTexts() {
   const ko = state.ko;
   const set = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
 
-  set('headerTitle', 'Torneo Tennis Singolo · ' + N + ' Giocatori (Tutti Qualificati)');
-  set('headerSubtitle', groupKeys().length + ' gironi (set al meglio dei 4 game) → tabellone a eliminazione diretta da ' +
+  set('headerTitle', 'TORNEO DI TENNIS FEMMINILE');
+  set('headerSubtitle', N + ' giocatrici · ' + groupKeys().length + ' gironi (set al meglio dei 4 game) → tabellone a eliminazione diretta da ' +
     ko.size + ' (set al meglio dei 6 game, tie break sul 6 pari)');
 
   set('rulesInner', `
     <div class="rule-pill"><span><strong>Gironi:</strong> set al meglio dei 4 game (4-0, 4-1, 4-2, 4-3 con TB sul 3-3, 5-3, 5-4 con TB sul 4-4)</span></div>
     <div class="rule-pill"><span><strong>Tabellone:</strong> set al meglio dei 6 game con tie break sul 6 pari (6-0 … 6-4, 7-5, 7-6)</span></div>
-    <div class="rule-pill"><span><strong>${N} giocatori:</strong> ${groupKeys().length} gironi · tabellone da ${ko.size}${ko.byes ? ' con ' + ko.byes + ' bye' : ''}</span></div>`);
+    <div class="rule-pill"><span><strong>${N} giocatrici:</strong> ${groupKeys().length} gironi · tabellone da ${ko.size}${ko.byes ? ' con ' + ko.byes + ' bye' : ''}</span></div>`);
 
   const chips = ko.byes > 0
     ? `<span class="chip-direct">Teste di serie #1–#${ko.byes}: bye, entrano al secondo turno</span>
        <span class="chip-playin">Seed #${ko.byes + 1}–#${N}: turno preliminare (${d.played} partite)</span>`
     : `<span class="chip-direct">Tabellone completo: nessun bye</span>`;
-  set('groupsHeroText', `<strong>Tutti i ${N} giocatori accedono al tabellone finale!</strong> Dopo i gironi, la classifica generale (media punti per partita e differenza game) assegna le teste di serie.
+  set('groupsHeroText', `<strong>Tutte le ${N} giocatrici accedono al tabellone finale!</strong> Dopo i gironi, la classifica generale (media punti per partita e differenza game) assegna le teste di serie.
     <div class="legend-chips">${chips}</div>`);
 
-  set('bracketHeroText', `<strong>Tabellone a eliminazione diretta (${N} giocatori, da ${ko.size}):</strong><br>` +
+  set('bracketHeroText', `<strong>Tabellone a eliminazione diretta (${N} giocatrici, da ${ko.size}):</strong><br>` +
     (ko.byes > 0
-      ? `• <strong>Turno preliminare (${d.played} partite):</strong> i giocatori dal seed #${ko.byes + 1} al #${N} si sfidano.<br>• Le <strong>prime ${ko.byes} teste di serie</strong> hanno il bye e aspettano i vincitori.`
-      : `• Tutti i ${N} giocatori partono dal primo turno, senza bye.`) +
+      ? `• <strong>Turno preliminare (${d.played} partite):</strong> le giocatrici dal seed #${ko.byes + 1} al #${N} si sfidano.<br>• Le <strong>prime ${ko.byes} teste di serie</strong> hanno il bye e aspettano i vincitori.`
+      : `• Tutte le ${N} giocatrici partono dal primo turno, senza bye.`) +
     `<br>• Set al meglio dei 6 game, tie break sul 6 pari.`);
 }
 
@@ -737,11 +729,11 @@ function renderGroups() {
     card.innerHTML = `
       <h2>
         <span class="card-title-left"><span>🎾 ${esc(g.name)}</span></span>
-        <span class="card-sub">${g.players.length} giocatori · Set ai 4 game</span>
+        <span class="card-sub">${g.players.length} giocatrici · Set ai 4 game</span>
       </h2>
       <table>
         <thead>
-          <tr><th class="num">#</th><th>Giocatore</th><th class="num">Pt</th><th class="num">G</th><th class="num">Game</th><th class="num">Diff</th><th>Seed</th></tr>
+          <tr><th class="num">#</th><th>Giocatrice</th><th class="num">Pt</th><th class="num">G</th><th class="num">Game</th><th class="num">Diff</th><th>Seed</th></tr>
         </thead>
         <tbody>${standingsRows}</tbody>
       </table>
@@ -754,7 +746,7 @@ function renderGroups() {
 
 function updatePlayerName(gKey, idx, val) {
   if (!IS_ADMIN) return;
-  state.groups[gKey].players[idx] = val.trim() || 'Giocatore ' + gKey + (idx + 1);
+  state.groups[gKey].players[idx] = val.trim() || 'Giocatrice ' + gKey + (idx + 1);
   touch();
   renderGroups();
   renderSchedule();
@@ -1037,7 +1029,7 @@ function exportJSON() {
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'torneo-singolo.json';
+  a.download = 'torneo-femminile.json';
   a.click();
 }
 
@@ -1073,21 +1065,21 @@ function clearAllResults() {
 
 function reshufflePlayers() {
   if (!IS_ADMIN) return;
-  if (!confirm('Vuoi rimescolare casualmente tutti i giocatori nei gironi? Risultati dei gironi e del tabellone verranno azzerati.')) return;
+  if (!confirm('Vuoi rimescolare casualmente tutte le giocatrici nei gironi? Risultati dei gironi e del tabellone verranno azzerati.')) return;
   const keys = groupKeys();
   const sizes = keys.map(k => state.groups[k].players.length);
   const pool = shuffle(keys.reduce((all, k) => all.concat(state.groups[k].players), []));
   let p = 0;
   keys.forEach((k, i) => { state.groups[k].players = pool.slice(p, p + sizes[i]); p += sizes[i]; });
   clearAllResults();
-  logAction('Giocatori rimescolati nei gironi (risultati azzerati)');
+  logAction('Giocatrici rimescolate nei gironi (risultati azzerati)');
   touch();
   renderAll();
 }
 
 function resetResults() {
   if (!IS_ADMIN) return;
-  if (!confirm('Vuoi azzerare tutti i risultati (gironi e tabellone) mantenendo giocatori e gironi?')) return;
+  if (!confirm('Vuoi azzerare tutti i risultati (gironi e tabellone) mantenendo giocatrici e gironi?')) return;
   clearAllResults();
   logAction('Risultati azzerati (gironi e tabellone)');
   touch();
