@@ -1,8 +1,8 @@
 {
   "meta": {
-    "revision": 0,
-    "updatedAt": null,
-    "updatedBy": null
+    "revision": 1,
+    "updatedAt": "2026-11-29T06:25:43.994Z",
+    "updatedBy": "Ortigia"
   },
   "config": {
     "campi": 3,
@@ -14,10 +14,10 @@
     "A": {
       "name": "Girone A",
       "players": [
-        "Giocatrice 11",
-        "Giocatrice 15",
-        "Giocatrice 9",
-        "Giocatrice 10"
+        "GRASSO P.",
+        "CASTROGIOVANNI R.",
+        "CAPPUCCIO A.",
+        "SIRCHIA L."
       ],
       "matches": [
         {
@@ -73,10 +73,10 @@
     "B": {
       "name": "Girone B",
       "players": [
-        "Giocatrice 3",
-        "Giocatrice 1",
-        "Giocatrice 4",
-        "Giocatrice 6"
+        "GENOVESE F.",
+        "DE GEORGI M.",
+        "BELLARDITA A.",
+        "OCCHIPINTI C."
       ],
       "matches": [
         {
@@ -132,10 +132,10 @@
     "C": {
       "name": "Girone C",
       "players": [
-        "Giocatrice 12",
-        "Giocatrice 2",
-        "Giocatrice 8",
-        "Giocatrice 7"
+        "BETTO A.",
+        "MELANI H.",
+        "MAUCERIBOCCADIFUOCO A.",
+        "FERRINI S."
       ],
       "matches": [
         {
@@ -191,10 +191,10 @@
     "D": {
       "name": "Girone D",
       "players": [
-        "Giocatrice 5",
-        "Giocatrice 14",
-        "Giocatrice 16",
-        "Giocatrice 13"
+        "BONGIORNO P.",
+        "ROTONDO D.",
+        "CAMPISI A.",
+        "AZZARO C."
       ],
       "matches": [
         {
@@ -246,159 +246,370 @@
           "s2": ""
         }
       ]
+    },
+    "E": {
+      "name": "Girone E",
+      "players": [
+        "APARO F.",
+        "ZAPPALA' S.",
+        "LOMBARDO M.",
+        "PAVINA M."
+      ],
+      "matches": [
+        {
+          "id": "E1",
+          "turn": "T1",
+          "p1": 0,
+          "p2": 3,
+          "s1": "",
+          "s2": ""
+        },
+        {
+          "id": "E2",
+          "turn": "T1",
+          "p1": 1,
+          "p2": 2,
+          "s1": "",
+          "s2": ""
+        },
+        {
+          "id": "E3",
+          "turn": "T2",
+          "p1": 0,
+          "p2": 2,
+          "s1": "",
+          "s2": ""
+        },
+        {
+          "id": "E4",
+          "turn": "T2",
+          "p1": 1,
+          "p2": 3,
+          "s1": "",
+          "s2": ""
+        },
+        {
+          "id": "E5",
+          "turn": "T3",
+          "p1": 0,
+          "p2": 1,
+          "s1": "",
+          "s2": ""
+        },
+        {
+          "id": "E6",
+          "turn": "T3",
+          "p1": 2,
+          "p2": 3,
+          "s1": "",
+          "s2": ""
+        }
+      ]
     }
   },
   "ko": {
-    "size": 16,
-    "byes": 0,
+    "size": 32,
+    "byes": 12,
     "rounds": [
       {
         "key": "r1",
-        "title": "Ottavi di finale",
+        "title": "Turno preliminare",
         "matches": [
           {
             "id": "r1-1",
-            "short": "Ottavo 1",
-            "label": "Ottavo 1 (#1 vs #16)",
+            "short": "Prelim. 1",
+            "label": "Prelim. 1 (#1 vs #32)",
             "t1": "Seed #1",
-            "t2": "Seed #16",
+            "t2": "BYE",
             "s1": "",
             "s2": "",
             "seeds": [
               1,
-              16
-            ]
+              32
+            ],
+            "bye": true
           },
           {
             "id": "r1-2",
-            "short": "Ottavo 2",
-            "label": "Ottavo 2 (#8 vs #9)",
-            "t1": "Seed #8",
-            "t2": "Seed #9",
+            "short": "Prelim. 2",
+            "label": "Prelim. 2 (#16 vs #17)",
+            "t1": "Seed #16",
+            "t2": "Seed #17",
             "s1": "",
             "s2": "",
             "seeds": [
-              8,
-              9
+              16,
+              17
             ]
           },
           {
             "id": "r1-3",
-            "short": "Ottavo 3",
-            "label": "Ottavo 3 (#4 vs #13)",
+            "short": "Prelim. 3",
+            "label": "Prelim. 3 (#8 vs #25)",
+            "t1": "Seed #8",
+            "t2": "BYE",
+            "s1": "",
+            "s2": "",
+            "seeds": [
+              8,
+              25
+            ],
+            "bye": true
+          },
+          {
+            "id": "r1-4",
+            "short": "Prelim. 4",
+            "label": "Prelim. 4 (#9 vs #24)",
+            "t1": "Seed #9",
+            "t2": "BYE",
+            "s1": "",
+            "s2": "",
+            "seeds": [
+              9,
+              24
+            ],
+            "bye": true
+          },
+          {
+            "id": "r1-5",
+            "short": "Prelim. 5",
+            "label": "Prelim. 5 (#4 vs #29)",
             "t1": "Seed #4",
-            "t2": "Seed #13",
+            "t2": "BYE",
             "s1": "",
             "s2": "",
             "seeds": [
               4,
-              13
-            ]
-          },
-          {
-            "id": "r1-4",
-            "short": "Ottavo 4",
-            "label": "Ottavo 4 (#5 vs #12)",
-            "t1": "Seed #5",
-            "t2": "Seed #12",
-            "s1": "",
-            "s2": "",
-            "seeds": [
-              5,
-              12
-            ]
-          },
-          {
-            "id": "r1-5",
-            "short": "Ottavo 5",
-            "label": "Ottavo 5 (#2 vs #15)",
-            "t1": "Seed #2",
-            "t2": "Seed #15",
-            "s1": "",
-            "s2": "",
-            "seeds": [
-              2,
-              15
-            ]
+              29
+            ],
+            "bye": true
           },
           {
             "id": "r1-6",
-            "short": "Ottavo 6",
-            "label": "Ottavo 6 (#7 vs #10)",
-            "t1": "Seed #7",
-            "t2": "Seed #10",
+            "short": "Prelim. 6",
+            "label": "Prelim. 6 (#13 vs #20)",
+            "t1": "Seed #13",
+            "t2": "Seed #20",
             "s1": "",
             "s2": "",
             "seeds": [
-              7,
-              10
+              13,
+              20
             ]
           },
           {
             "id": "r1-7",
-            "short": "Ottavo 7",
-            "label": "Ottavo 7 (#3 vs #14)",
+            "short": "Prelim. 7",
+            "label": "Prelim. 7 (#5 vs #28)",
+            "t1": "Seed #5",
+            "t2": "BYE",
+            "s1": "",
+            "s2": "",
+            "seeds": [
+              5,
+              28
+            ],
+            "bye": true
+          },
+          {
+            "id": "r1-8",
+            "short": "Prelim. 8",
+            "label": "Prelim. 8 (#12 vs #21)",
+            "t1": "Seed #12",
+            "t2": "BYE",
+            "s1": "",
+            "s2": "",
+            "seeds": [
+              12,
+              21
+            ],
+            "bye": true
+          },
+          {
+            "id": "r1-9",
+            "short": "Prelim. 9",
+            "label": "Prelim. 9 (#2 vs #31)",
+            "t1": "Seed #2",
+            "t2": "BYE",
+            "s1": "",
+            "s2": "",
+            "seeds": [
+              2,
+              31
+            ],
+            "bye": true
+          },
+          {
+            "id": "r1-10",
+            "short": "Prelim. 10",
+            "label": "Prelim. 10 (#15 vs #18)",
+            "t1": "Seed #15",
+            "t2": "Seed #18",
+            "s1": "",
+            "s2": "",
+            "seeds": [
+              15,
+              18
+            ]
+          },
+          {
+            "id": "r1-11",
+            "short": "Prelim. 11",
+            "label": "Prelim. 11 (#7 vs #26)",
+            "t1": "Seed #7",
+            "t2": "BYE",
+            "s1": "",
+            "s2": "",
+            "seeds": [
+              7,
+              26
+            ],
+            "bye": true
+          },
+          {
+            "id": "r1-12",
+            "short": "Prelim. 12",
+            "label": "Prelim. 12 (#10 vs #23)",
+            "t1": "Seed #10",
+            "t2": "BYE",
+            "s1": "",
+            "s2": "",
+            "seeds": [
+              10,
+              23
+            ],
+            "bye": true
+          },
+          {
+            "id": "r1-13",
+            "short": "Prelim. 13",
+            "label": "Prelim. 13 (#3 vs #30)",
             "t1": "Seed #3",
-            "t2": "Seed #14",
+            "t2": "BYE",
             "s1": "",
             "s2": "",
             "seeds": [
               3,
-              14
+              30
+            ],
+            "bye": true
+          },
+          {
+            "id": "r1-14",
+            "short": "Prelim. 14",
+            "label": "Prelim. 14 (#14 vs #19)",
+            "t1": "Seed #14",
+            "t2": "Seed #19",
+            "s1": "",
+            "s2": "",
+            "seeds": [
+              14,
+              19
             ]
           },
           {
-            "id": "r1-8",
-            "short": "Ottavo 8",
-            "label": "Ottavo 8 (#6 vs #11)",
+            "id": "r1-15",
+            "short": "Prelim. 15",
+            "label": "Prelim. 15 (#6 vs #27)",
             "t1": "Seed #6",
-            "t2": "Seed #11",
+            "t2": "BYE",
             "s1": "",
             "s2": "",
             "seeds": [
               6,
-              11
-            ]
+              27
+            ],
+            "bye": true
+          },
+          {
+            "id": "r1-16",
+            "short": "Prelim. 16",
+            "label": "Prelim. 16 (#11 vs #22)",
+            "t1": "Seed #11",
+            "t2": "BYE",
+            "s1": "",
+            "s2": "",
+            "seeds": [
+              11,
+              22
+            ],
+            "bye": true
           }
         ]
       },
       {
         "key": "r2",
-        "title": "Quarti di finale",
+        "title": "Ottavi di finale",
         "matches": [
           {
             "id": "r2-1",
-            "short": "Quarto 1",
-            "label": "Quarto 1",
-            "t1": "",
-            "t2": "",
+            "short": "Ottavo 1",
+            "label": "Ottavo 1",
+            "t1": "Seed #1",
+            "t2": "Vinc. Prelim. 2",
             "s1": "",
             "s2": ""
           },
           {
             "id": "r2-2",
-            "short": "Quarto 2",
-            "label": "Quarto 2",
-            "t1": "",
-            "t2": "",
+            "short": "Ottavo 2",
+            "label": "Ottavo 2",
+            "t1": "Seed #8",
+            "t2": "Seed #9",
             "s1": "",
             "s2": ""
           },
           {
             "id": "r2-3",
-            "short": "Quarto 3",
-            "label": "Quarto 3",
-            "t1": "",
-            "t2": "",
+            "short": "Ottavo 3",
+            "label": "Ottavo 3",
+            "t1": "Seed #4",
+            "t2": "Vinc. Prelim. 6",
             "s1": "",
             "s2": ""
           },
           {
             "id": "r2-4",
-            "short": "Quarto 4",
-            "label": "Quarto 4",
-            "t1": "",
-            "t2": "",
+            "short": "Ottavo 4",
+            "label": "Ottavo 4",
+            "t1": "Seed #5",
+            "t2": "Seed #12",
+            "s1": "",
+            "s2": ""
+          },
+          {
+            "id": "r2-5",
+            "short": "Ottavo 5",
+            "label": "Ottavo 5",
+            "t1": "Seed #2",
+            "t2": "Vinc. Prelim. 10",
+            "s1": "",
+            "s2": ""
+          },
+          {
+            "id": "r2-6",
+            "short": "Ottavo 6",
+            "label": "Ottavo 6",
+            "t1": "Seed #7",
+            "t2": "Seed #10",
+            "s1": "",
+            "s2": ""
+          },
+          {
+            "id": "r2-7",
+            "short": "Ottavo 7",
+            "label": "Ottavo 7",
+            "t1": "Seed #3",
+            "t2": "Vinc. Prelim. 14",
+            "s1": "",
+            "s2": ""
+          },
+          {
+            "id": "r2-8",
+            "short": "Ottavo 8",
+            "label": "Ottavo 8",
+            "t1": "Seed #6",
+            "t2": "Seed #11",
             "s1": "",
             "s2": ""
           }
@@ -406,23 +617,41 @@
       },
       {
         "key": "r3",
-        "title": "Semifinali",
+        "title": "Quarti di finale",
         "matches": [
           {
             "id": "r3-1",
-            "short": "Semifinale 1",
-            "label": "Semifinale 1",
-            "t1": "",
-            "t2": "",
+            "short": "Quarto 1",
+            "label": "Quarto 1",
+            "t1": "Vinc. Ottavo 1",
+            "t2": "Vinc. Ottavo 2",
             "s1": "",
             "s2": ""
           },
           {
             "id": "r3-2",
-            "short": "Semifinale 2",
-            "label": "Semifinale 2",
-            "t1": "",
-            "t2": "",
+            "short": "Quarto 2",
+            "label": "Quarto 2",
+            "t1": "Vinc. Ottavo 3",
+            "t2": "Vinc. Ottavo 4",
+            "s1": "",
+            "s2": ""
+          },
+          {
+            "id": "r3-3",
+            "short": "Quarto 3",
+            "label": "Quarto 3",
+            "t1": "Vinc. Ottavo 5",
+            "t2": "Vinc. Ottavo 6",
+            "s1": "",
+            "s2": ""
+          },
+          {
+            "id": "r3-4",
+            "short": "Quarto 4",
+            "label": "Quarto 4",
+            "t1": "Vinc. Ottavo 7",
+            "t2": "Vinc. Ottavo 8",
             "s1": "",
             "s2": ""
           }
@@ -430,14 +659,38 @@
       },
       {
         "key": "r4",
-        "title": "Finale",
+        "title": "Semifinali",
         "matches": [
           {
             "id": "r4-1",
+            "short": "Semifinale 1",
+            "label": "Semifinale 1",
+            "t1": "Vinc. Quarto 1",
+            "t2": "Vinc. Quarto 2",
+            "s1": "",
+            "s2": ""
+          },
+          {
+            "id": "r4-2",
+            "short": "Semifinale 2",
+            "label": "Semifinale 2",
+            "t1": "Vinc. Quarto 3",
+            "t2": "Vinc. Quarto 4",
+            "s1": "",
+            "s2": ""
+          }
+        ]
+      },
+      {
+        "key": "r5",
+        "title": "Finale",
+        "matches": [
+          {
+            "id": "r5-1",
             "short": "Finale",
             "label": "🏆 Finale 1°/2° posto",
-            "t1": "",
-            "t2": "",
+            "t1": "Vinc. Semifinale 1",
+            "t2": "Vinc. Semifinale 2",
             "s1": "",
             "s2": ""
           }
