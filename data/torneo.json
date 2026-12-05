@@ -1,7 +1,7 @@
 {
   "meta": {
-    "revision": 5,
-    "updatedAt": "2026-12-01T08:19:26.395Z",
+    "revision": 6,
+    "updatedAt": "2026-12-05T15:39:02.528Z",
     "updatedBy": "Ortigia"
   },
   "config": {
@@ -14,10 +14,10 @@
     "A": {
       "name": "Girone A",
       "players": [
-        "APARO FLORIANA",
-        "BONGIORNO PATRIZIA",
-        "NAPOLI LUCIA",
-        "OCCHIPINTI CARLA"
+        "MAUCERI BOCCADIFUOCO A.",
+        "CAPPUCCIO A.",
+        "BONGIORNO P.",
+        "AZZARO C."
       ],
       "matches": [
         {
@@ -73,10 +73,10 @@
     "B": {
       "name": "Girone B",
       "players": [
-        "MAUCERIBOCCADIFUOCO ALICE",
-        "GIONFRIDA LUCREZIA",
-        "PAVINA MASHA MARIA",
-        "ZAPPALA' SILVA"
+        "OCCHIPINTI C.",
+        "LOMBARDO M.",
+        "SIRCHIA L.",
+        "CAMPISI A."
       ],
       "matches": [
         {
@@ -132,10 +132,10 @@
     "C": {
       "name": "Girone C",
       "players": [
-        "CAPPUCCIO ANNALISA",
-        "MELANI HELENA",
-        "AZZARO CINZIA",
-        "LOMBARDO MARIA LUISA"
+        "ZAPPALA' S.",
+        "GIONFRIDA L.",
+        "MELANI H.",
+        "NAPOLI L."
       ],
       "matches": [
         {
@@ -191,10 +191,10 @@
     "D": {
       "name": "Girone D",
       "players": [
-        "LIISTRO PINELLA",
-        "SIRCHIA LINDA",
-        "GENOVESE FEDERICA",
-        "CAMPISI ALESSANDRA"
+        "GENOVESE F.",
+        "APARO F.",
+        "PAVINA M.",
+        "LIISTRO P."
       ],
       "matches": [
         {
