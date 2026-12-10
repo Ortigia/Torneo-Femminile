@@ -86,5 +86,21 @@
     "rif": "Nuovo torneo: 16 giocatrici, 4 gironi, tabellone da 16",
     "prima": "",
     "dopo": ""
+  },
+  {
+    "ts": "2026-12-10T18:34:18.263Z",
+    "utente": "Ortigia",
+    "tipo": "risultato",
+    "rif": "Girone A · T1 · CAPPUCCIO A. vs BONGIORNO P.",
+    "prima": "—",
+    "dopo": "3-5"
+  },
+  {
+    "ts": "2026-12-10T18:34:18.263Z",
+    "utente": "Ortigia",
+    "tipo": "risultato",
+    "rif": "Girone D · T1 · APARO F. vs PAVINA M.",
+    "prima": "—",
+    "dopo": "4-0"
   }
 ]
