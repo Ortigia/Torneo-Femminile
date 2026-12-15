@@ -1,7 +1,7 @@
 {
   "meta": {
-    "revision": 12,
-    "updatedAt": "2026-12-15T17:50:58.160Z",
+    "revision": 13,
+    "updatedAt": "2026-12-15T19:15:16.293Z",
     "updatedBy": "Ortigia"
   },
   "config": {
@@ -65,8 +65,8 @@
           "turn": "T3",
           "p1": 2,
           "p2": 3,
-          "s1": "",
-          "s2": ""
+          "s1": "4",
+          "s2": "0"
         }
       ]
     },
